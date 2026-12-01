@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Yolanda Fontanillas">
+  <title>Subconsultas con EXISTS y NOT EXISTS – Subconsultas MySQL</title>
+  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./consultas.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+  <header class="site-header">
+    <nav aria-label="Navegación principal" class="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+      <a class="brand" href="./index.html">SQL <span>·</span> Curso SOC</a>
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./comparacion.html">Comparación</a></li>
+        <li><a href="./all.html">ALL</a></li>
+        <li><a href="./in-not-in.html">IN / NOT IN</a></li>
+        <li><a href="./exists-not-exists.html" aria-current="page">EXISTS</a></li>
+        <li><a href="./cte.html">CTE</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="flex-1">
+    <section class="hero">
+      <div class="shell py-12 sm:py-16">
+        <a class="back-link" href="./index.html">Volver al índice</a>
+        <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Subconsultas con EXISTS y NOT EXISTS</h1>
+            <p class="mt-3 text-lg">Ejercicios 18 a 21 con subconsultas correlacionadas sobre la base de datos jardineria5.</p>
+          </div>
+          <a class="download" href="./jardineria5.sql" download>Descargar jardineria5.sql</a>
+        </div>
+      </div>
+    </section>
+    <section class="shell py-10 sm:py-14" aria-labelledby="ejercicios">
+      <h2 id="ejercicios" class="text-2xl font-bold tracking-tight">Ejercicios</h2>
+      <p class="mt-2 mb-5 text-slate-600">Abre un enunciado para ver su solución.</p>
+      <p id="estado-copia" class="sr-only" role="status"></p>
+      <div class="grid gap-3">
+
+        <details class="exercise" id="ejercicio-18">
+          <summary>
+            <span class="exercise-number">18.</span>
+            <span>Devuelve un listado que muestre solamente los clientes que no han realizado ningún pago.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 18" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 18"><code>SELECT c.nombre_cliente
+FROM cliente AS c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM pago AS p
+    WHERE p.fk_cliente = c.pk_cliente
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-19">
+          <summary>
+            <span class="exercise-number">19.</span>
+            <span>Devuelve un listado que muestre solamente los clientes que sí han realizado algún pago.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 19" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 19"><code>SELECT c.nombre_cliente
+FROM cliente AS c
+WHERE EXISTS (
+    SELECT 1
+    FROM pago AS p
+    WHERE p.fk_cliente = c.pk_cliente
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-20">
+          <summary>
+            <span class="exercise-number">20.</span>
+            <span>Devuelve un listado de los productos que nunca han aparecido en un pedido.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 20" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 20"><code>SELECT p.nombre
+FROM producto AS p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM detalle_pedido AS dp
+    WHERE dp.fk_producto = p.pk_producto
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-21">
+          <summary>
+            <span class="exercise-number">21.</span>
+            <span>Devuelve un listado de los productos que han aparecido en un pedido alguna vez.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 21" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 21"><code>SELECT p.nombre
+FROM producto AS p
+WHERE EXISTS (
+    SELECT 1
+    FROM detalle_pedido AS dp
+    WHERE dp.fk_producto = p.pk_producto
+);</code></pre>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell flex flex-wrap justify-between gap-x-8 gap-y-2 py-6">
+      <p>Curso SOC · Bases de Datos MySQL</p>
+      <p>Yolanda Fontanillas</p>
+    </div>
+  </footer>
+</body>
+</html>

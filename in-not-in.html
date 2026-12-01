@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Yolanda Fontanillas">
+  <title>Subconsultas con IN y NOT IN – Subconsultas MySQL</title>
+  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./consultas.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+  <header class="site-header">
+    <nav aria-label="Navegación principal" class="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+      <a class="brand" href="./index.html">SQL <span>·</span> Curso SOC</a>
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./comparacion.html">Comparación</a></li>
+        <li><a href="./all.html">ALL</a></li>
+        <li><a href="./in-not-in.html" aria-current="page">IN / NOT IN</a></li>
+        <li><a href="./exists-not-exists.html">EXISTS</a></li>
+        <li><a href="./cte.html">CTE</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="flex-1">
+    <section class="hero">
+      <div class="shell py-12 sm:py-16">
+        <a class="back-link" href="./index.html">Volver al índice</a>
+        <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Subconsultas con IN y NOT IN</h1>
+            <p class="mt-3 text-lg">Ejercicios 11 a 17 con IN y NOT IN sobre la base de datos jardineria5, incluidas las subconsultas anidadas del ejercicio 16.</p>
+          </div>
+          <a class="download" href="./jardineria5.sql" download>Descargar jardineria5.sql</a>
+        </div>
+      </div>
+    </section>
+    <section class="shell py-10 sm:py-14" aria-labelledby="ejercicios">
+      <h2 id="ejercicios" class="text-2xl font-bold tracking-tight">Ejercicios</h2>
+      <p class="mt-2 mb-5 text-slate-600">Abre un enunciado para ver su solución.</p>
+      <p id="estado-copia" class="sr-only" role="status"></p>
+      <div class="grid gap-3">
+
+        <details class="exercise" id="ejercicio-11">
+          <summary>
+            <span class="exercise-number">11.</span>
+            <span>Devuelve el nombre, apellido1 y cargo de los empleados que no representen a ningún cliente.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 11" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 11"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_representante_ventas
+FROM cliente
+WHERE fk_representante_ventas IS NOT NULL;
+
+-- Consulta principal con la subconsulta integrada.
+SELECT
+    nombre,
+    apellido1,
+    puesto
+FROM empleado
+WHERE pk_empleado NOT IN (
+    SELECT fk_representante_ventas
+    FROM cliente
+    WHERE fk_representante_ventas IS NOT NULL
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-12">
+          <summary>
+            <span class="exercise-number">12.</span>
+            <span>Devuelve un listado que muestre solamente los clientes que no han realizado ningún pago.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 12" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 12"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_cliente
+FROM pago;
+
+-- Consulta principal con la subconsulta integrada.
+SELECT nombre_cliente
+FROM cliente
+WHERE pk_cliente NOT IN (
+    SELECT fk_cliente
+    FROM pago
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-13">
+          <summary>
+            <span class="exercise-number">13.</span>
+            <span>Devuelve un listado que muestre solamente los clientes que sí han realizado algún pago.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 13" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 13"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_cliente
+FROM pago;
+
+-- Consulta principal con la subconsulta integrada.
+SELECT nombre_cliente
+FROM cliente
+WHERE pk_cliente IN (
+    SELECT fk_cliente
+    FROM pago
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-14">
+          <summary>
+            <span class="exercise-number">14.</span>
+            <span>Devuelve un listado de los productos que nunca han aparecido en un pedido.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 14" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 14"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_producto
+FROM detalle_pedido;
+
+-- Consulta principal con la subconsulta integrada.
+SELECT nombre
+FROM producto
+WHERE pk_producto NOT IN (
+   SELECT fk_producto
+    FROM detalle_pedido
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-15">
+          <summary>
+            <span class="exercise-number">15.</span>
+            <span>Devuelve el nombre, apellidos, puesto y teléfono de la oficina de aquellos empleados que no sean representantes de ventas de ningún cliente.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 15" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 15"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_representante_ventas
+FROM cliente
+WHERE fk_representante_ventas IS NOT NULL;
+
+-- Consulta principal con la subconsulta integrada.
+SELECT
+    e.nombre,
+    e.apellido1,
+    e.apellido2,
+    e.puesto,
+    o.telefono
+FROM empleado AS e
+INNER JOIN oficina AS o
+    ON e.fk_oficina = o.pk_oficina
+WHERE e.pk_empleado NOT IN (
+    SELECT fk_representante_ventas
+    FROM cliente
+    WHERE fk_representante_ventas IS NOT NULL
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-16">
+          <summary>
+            <span class="exercise-number">16.</span>
+            <span>Devuelve las oficinas donde no trabajan ninguno de los empleados que hayan sido los representantes de ventas de algún cliente que haya realizado la compra de algún producto de la gama Frutales.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+            <p>Resuelto con subconsultas anidadas con IN y NOT IN.</p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 16" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 16"><code>-- Subconsulta: comprobación del resultado.
+SELECT pk_gama
+FROM gama_producto
+WHERE gama = &#39;Frutales&#39;;
+
+-- Consulta principal con las subconsultas integradas.
+SELECT
+    pk_oficina,
+    ciudad
+FROM oficina
+WHERE pk_oficina NOT IN (
+    SELECT fk_oficina
+    FROM empleado
+    WHERE fk_oficina IS NOT NULL
+    AND pk_empleado IN (
+        SELECT fk_representante_ventas
+        FROM cliente
+        WHERE pk_cliente IN (
+            SELECT fk_cliente
+            FROM pedido
+            WHERE pk_pedido IN (
+                SELECT fk_pedido
+                FROM detalle_pedido
+                WHERE fk_producto IN (
+                    SELECT pk_producto
+                    FROM producto
+                    WHERE fk_gama IN (
+                        SELECT pk_gama
+                        FROM gama_producto
+                        WHERE gama = &#39;Frutales&#39;
+                    )
+                )
+            )
+        )
+    )
+);</code></pre>
+          </div>
+        </details>
+
+        <details class="exercise" id="ejercicio-17">
+          <summary>
+            <span class="exercise-number">17.</span>
+            <span>Devuelve un listado con los clientes que han realizado algún pedido pero no han realizado ningún pago.</span>
+          </summary>
+          <div class="exercise-notes">
+            <p><strong>Base de datos</strong> <code>jardineria5</code></p>
+          </div>
+          <div class="exercise-body">
+            <div class="code-toolbar flex flex-wrap items-center justify-between gap-3">
+              <span>MySQL</span>
+              <button class="copy-button" type="button" aria-label="Copiar SQL del ejercicio 17" hidden>Copiar SQL</button>
+            </div>
+            <pre tabindex="0" aria-label="SQL del ejercicio 17"><code>-- Subconsulta: comprobación del resultado.
+SELECT fk_cliente
+FROM pago;
+
+SELECT fk_cliente
+FROM pedido;
+
+-- Consulta principal con las subconsultas integradas.
+SELECT nombre_cliente
+FROM cliente
+WHERE pk_cliente IN (
+    SELECT fk_cliente
+    FROM pedido
+)
+AND pk_cliente NOT IN (
+    SELECT fk_cliente
+    FROM pago
+);</code></pre>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell flex flex-wrap justify-between gap-x-8 gap-y-2 py-6">
+      <p>Curso SOC · Bases de Datos MySQL</p>
+      <p>Yolanda Fontanillas</p>
+    </div>
+  </footer>
+</body>
+</html>
